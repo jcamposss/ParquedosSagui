@@ -42,14 +42,24 @@ export class Player {
       this.pitch = Math.max(-1.35, Math.min(1.2, this.pitch - e.movementY * 0.0022));
     });
     this.dom.addEventListener('wheel', (e) => { this.camDist = Math.max(2.2, Math.min(14, this.camDist * (1 + Math.sign(e.deltaY) * 0.1))); }, { passive: true });
-    // toque (tablets): arrastar para olhar
-    let last = null;
-    this.dom.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') last = [e.clientX, e.clientY]; });
+    // toque: um dedo arrastando olha, dois dedos em pinça aproximam/afastam a câmera
+    this.touchMove = { x: 0, y: 0 }; this.touchRun = false;
+    const tp = new Map(); let pinch = 0;
+    this.dom.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') return; tp.set(e.pointerId, [e.clientX, e.clientY]); pinch = 0; });
     this.dom.addEventListener('pointermove', (e) => {
-      if (!last || e.pointerType !== 'touch') return;
-      this.yaw -= (e.clientX - last[0]) * 0.005; this.pitch = Math.max(-1.35, Math.min(1.2, this.pitch - (e.clientY - last[1]) * 0.005)); last = [e.clientX, e.clientY];
+      const last = tp.get(e.pointerId); if (!last) return;
+      if (tp.size === 1) {
+        this.yaw -= (e.clientX - last[0]) * 0.0055; this.pitch = Math.max(-1.35, Math.min(1.2, this.pitch - (e.clientY - last[1]) * 0.0045));
+      }
+      tp.set(e.pointerId, [e.clientX, e.clientY]);
+      if (tp.size === 2) {
+        const [a, b] = [...tp.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        if (pinch) this.camDist = Math.max(2.2, Math.min(14, this.camDist * pinch / d));
+        pinch = d;
+      }
     });
-    this.dom.addEventListener('pointerup', () => { last = null; });
+    const tEnd = (e) => { tp.delete(e.pointerId); pinch = 0; };
+    this.dom.addEventListener('pointerup', tEnd); this.dom.addEventListener('pointercancel', tEnd);
   }
 
   teleport(x, z, yaw, from = 60) {
@@ -102,9 +112,12 @@ export class Player {
     this.camTarget = null;
     if (this.rec > 0) inputLocked = true;
     const k = inputLocked ? {} : this.keys;
-    const fwd = (k.KeyW || k.ArrowUp ? 1 : 0) - (k.KeyS || k.ArrowDown ? 1 : 0);
-    const str = (k.KeyD || k.ArrowRight ? 1 : 0) - (k.KeyA || k.ArrowLeft ? 1 : 0);
-    const run = k.ShiftLeft || k.ShiftRight;
+    let fwd = (k.KeyW || k.ArrowUp ? 1 : 0) - (k.KeyS || k.ArrowDown ? 1 : 0);
+    let str = (k.KeyD || k.ArrowRight ? 1 : 0) - (k.KeyA || k.ArrowLeft ? 1 : 0);
+    const tm = this.touchMove, tmag = Math.hypot(tm.x, tm.y);
+    if (!inputLocked && tmag > 0) { fwd = -tm.y; str = tm.x; }
+    // joystick: empurrar até a borda corre; botão "correr" trava a corrida
+    const run = k.ShiftLeft || k.ShiftRight || (!inputLocked && (this.touchRun || tmag > 0.93));
     // direção relativa à câmera
     const camF = new THREE.Vector3(-Math.sin(this.yaw), 0, -Math.cos(this.yaw));
     const camR = new THREE.Vector3(-camF.z, 0, camF.x);
@@ -112,8 +125,8 @@ export class Player {
     let moveSpeed = 0;
     if (this.biking) {
       // bicicleta: acelera com W, freia com S, vira suavemente na direção desejada
-      const target = fwd > 0 ? (run ? 9.5 : 6.5) : 0;
-      this.bikeSpeed += ((fwd < 0 ? -2 : target) - this.bikeSpeed) * Math.min(1, dt * (fwd < 0 ? 2.5 : 0.9));
+      const target = fwd > 0.2 ? (run ? 9.5 : 6.5) : 0;
+      this.bikeSpeed += ((fwd < -0.2 ? -2 : target) - this.bikeSpeed) * Math.min(1, dt * (fwd < -0.2 ? 2.5 : 0.9));
       this.bikeSpeed = Math.max(0, this.bikeSpeed);
       let turn = 0;
       if (want.lengthSq() > 0.01 && this.bikeSpeed > 0.3) {
@@ -127,7 +140,7 @@ export class Player {
       const dir = new THREE.Vector3(-Math.sin(this.bodyYaw), 0, -Math.cos(this.bodyYaw));
       this.vel.x = dir.x * moveSpeed; this.vel.z = dir.z * moveSpeed;
     } else {
-      if (want.lengthSq() > 0) want.normalize();
+      if (want.lengthSq() > 1) want.normalize(); // analógico: andar devagar com o joystick pela metade
       const target = run ? 6.2 : 2.6;
       const desiredV = want.clone().multiplyScalar(target);
       const acc = this.onGround ? 12 : 3;

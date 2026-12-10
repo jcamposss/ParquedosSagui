@@ -2,7 +2,11 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d1410">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Parque dos Saguis — passeio 3D</title>
 <link rel="icon" href="./favicon.svg">
 <link rel="stylesheet" href="./src/style.css">
@@ -18,7 +22,11 @@
     <div class="ld-bar"><div id="ld-fill"></div></div>
     <div id="ld-text">Carregando…</div>
     <button id="start" disabled>Entrar no parque</button>
-    <div class="ld-keys">
+    <div class="ld-keys ld-touch">
+      <span><b>Joystick</b> andar (até a borda corre)</span><span><b>Arrastar</b> olhar</span><span><b>Pinça</b> zoom</span>
+      <span><b>⤒</b> pular</span><span><b>🚲</b> bicicleta</span><span><b>⚽</b> chutar</span><span><b>🗺</b> mapa</span><span><b>ⓘ</b> informações</span>
+    </div>
+    <div class="ld-keys ld-desk">
       <span><b>W A S D</b> andar</span><span><b>Shift</b> correr</span><span><b>Espaço</b> pular</span>
       <span><b>Mouse</b> olhar</span><span><b>B</b> bicicleta</span><span><b>F</b> chutar bola</span><span><b>Q</b> cair</span><span><b>V</b> câmera</span>
       <span><b>E</b> informações</span><span><b>M</b> mapa</span><span><b>T</b> hora do dia</span>
@@ -41,17 +49,18 @@
   <div class="card-num" id="card-num"></div>
   <h2 id="card-title"></h2>
   <div id="card-body"></div>
-  <div class="card-close">E ou Esc para fechar</div>
+  <div class="card-close">E ou Esc para fechar · toque para fechar</div>
 </div>
 
 <div id="map" class="hidden">
-  <div class="map-head"><h2>Implantação · Parque dos Saguis</h2><span>clique para se teletransportar · M para fechar</span></div>
+  <div class="map-head"><h2>Implantação · Parque dos Saguis</h2><span>toque/clique para se teletransportar · M para fechar</span><button id="map-close" aria-label="Fechar mapa">✕</button></div>
   <div id="map-inner"><canvas id="map-c"></canvas></div>
   <div id="map-list"></div>
 </div>
 
 <div id="help" class="hidden">
   <h2>Controles</h2>
+  <p class="help-touch">No celular: joystick à esquerda para andar (empurre até a borda para correr), arraste a tela para olhar, pinça para zoom, botões à direita para pular, chutar, bicicleta e cair; no topo, informações, mapa, câmera, hora, chuva e ajuda. Toque aqui para fechar.</p>
   <table>
     <tr><td>W A S D / setas</td><td>andar</td></tr>
     <tr><td>Shift</td><td>correr</td></tr>

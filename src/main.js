@@ -16,6 +16,7 @@ import { buildSchool } from './school.js';
 import { Balls } from './physics.js';
 import { buildFountain } from './fountain.js';
 import { Post } from './post.js';
+import { IS_TOUCH, setupTouch } from './touch.js';
 import { bakeTopMap, Grass } from './grass.js';
 
 THREE.Mesh.prototype.raycast = acceleratedRaycast;
@@ -33,11 +34,11 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 const QUALITY = [
-  { name: 'baixa', pr: 0.75, shadow: 0, far: 600 },
+  { name: 'baixa', pr: IS_TOUCH ? Math.min(1.5, devicePixelRatio) : 0.75, shadow: 0, far: IS_TOUCH ? 700 : 600 },
   { name: 'média', pr: 1, shadow: 2048, far: 1100 },
   { name: 'alta', pr: Math.min(2, devicePixelRatio), shadow: 4096, far: 1800 },
 ];
-let q = params.get('q') === 'low' ? 0 : params.get('q') === 'high' ? 2 : 1;
+let q = params.get('q') === 'low' ? 0 : params.get('q') === 'high' ? 2 : params.get('q') === 'mid' ? 1 : IS_TOUCH ? 0 : 1; // celular: leve por padrão
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.1, 1800);
 function resize() {
@@ -97,7 +98,7 @@ async function boot() {
   const player = new Player(scene, camera, collider, ground, canvas);
   player.onCollide = (p, r) => city.pushOutOfHouses(p, r);
   const groundAt = (x, z, from) => player.groundAt(x, z, from);
-  const people = new People(scene, world.paths, groundAt, params.get('q') === 'low' ? 50 : params.get('q') === 'high' ? 130 : 100,
+  const people = new People(scene, world.paths, groundAt, q === 0 ? (IS_TOUCH ? 40 : 50) : q === 2 ? 130 : 100,
     { collider, ground, school: [-183.0, 458.5] });
   const spots = [
     ...canopies.filter((c) => c[3] > 3).map((c) => [c[0], c[1], c[3] + c[2] * 0.5, c[2]]),
@@ -112,9 +113,9 @@ async function boot() {
   let grass = null;
   if (params.get('q') !== 'low' && !params.get('nograss')) {
     const top = bakeTopMap(renderer, park.group, meta.park_tex, 0.5);
-    grass = new Grass(scene, top, q === 2 ? 50000 : 28000, q === 2 ? 30 : 24);
+    grass = new Grass(scene, top, q === 2 ? 50000 : IS_TOUCH ? 10000 : 28000, q === 2 ? 30 : 24);
   }
-  if (!params.get('nopost')) { post = new Post(renderer, scene, camera); resize(); }
+  if (!params.get('nopost') && !(IS_TOUCH && q === 0)) { post = new Post(renderer, scene, camera); resize(); }
 
   // anfiteatro alagável: espelho d'água que sobe com a chuva
   const amph = meta.amph;
@@ -160,6 +161,8 @@ async function boot() {
   applyQuality();
 
   // ---------------------------------------------------------------- entrada
+  function lockPointer() { if (!IS_TOUCH) canvas.requestPointerLock?.()?.catch?.(() => {}); }
+  if (IS_TOUCH) setupTouch(player);
   let started = false, uiOpen = null;
   const startBtn = document.getElementById('start');
   startBtn.disabled = false;
@@ -170,16 +173,20 @@ async function boot() {
       document.getElementById('loading').classList.add('hidden');
       document.getElementById('hud').classList.remove('hidden');
       audio.start();
+      if (IS_TOUCH) { // celular: tela cheia e paisagem quando o navegador permite
+        document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
+      }
     }
-    canvas.requestPointerLock?.();
+    lockPointer();
   };
   startBtn.onclick = begin;
-  canvas.addEventListener('click', () => { if (started && !uiOpen) canvas.requestPointerLock?.(); });
+  canvas.addEventListener('click', () => { if (started && !uiOpen) lockPointer(); });
   if (params.get('autostart')) begin();
 
   const closeUI = () => {
     hud.closeCard(); document.getElementById('map').classList.add('hidden'); document.getElementById('help').classList.add('hidden'); uiOpen = null;
   };
+  document.getElementById('map-close').onclick = () => { closeUI(); lockPointer(); };
   hud.onTeleport = (x, z, face) => {
     let yaw = player.yaw;
     if (face) { // olha para o setor
@@ -187,14 +194,14 @@ async function boot() {
       if (s) yaw = Math.atan2(x - s.p[0], z - s.p[1]);
       x += 4; z += 4;
     }
-    player.teleport(x, z, yaw); player.yaw = yaw; closeUI(); canvas.requestPointerLock?.();
+    player.teleport(x, z, yaw); player.yaw = yaw; closeUI(); lockPointer();
   };
   addEventListener('keydown', (e) => {
     if (!started) return;
     switch (e.code) {
       case 'KeyE': if (uiOpen === 'card') closeUI(); else { closeUI(); if (hud.toggleCard()) uiOpen = 'card'; } break;
       case 'KeyM':
-        if (uiOpen === 'map') { closeUI(); canvas.requestPointerLock?.(); }
+        if (uiOpen === 'map') { closeUI(); lockPointer(); }
         else { closeUI(); uiOpen = 'map'; document.getElementById('map').classList.remove('hidden'); document.exitPointerLock?.(); hud.drawMap(player.pos.x, player.pos.z, player.bodyYaw); }
         break;
       case 'KeyH': if (uiOpen === 'help') closeUI(); else { closeUI(); uiOpen = 'help'; document.getElementById('help').classList.remove('hidden'); } break;

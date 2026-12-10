@@ -59,3 +59,69 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1410; fon
 #help h2 { margin: 0 0 12px; }
 #help td { padding: 4px 14px 4px 0; font-size: 14px; }
 #help td:first-child { color: #f6d36b; font-weight: 700; white-space: nowrap; }
+
+/* ---------------------------------------------------------------- celular / tela pequena */
+.ld-touch, .help-touch { display: none; }
+#map-close { margin-left: auto; font: inherit; font-size: 18px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #ffffff33; background: #ffffff14; color: #f3f1ea; cursor: pointer; flex: none; }
+#c { touch-action: none; }
+body.touch, body.touch * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+body.touch .ld-touch, body.touch .help-touch { display: flex; }
+body.touch .help-touch { display: block; max-width: 520px; font-size: 13px; color: #cbd6c4; line-height: 1.45; margin: 0 0 10px; }
+body.touch .ld-desk, body.touch #hint { display: none; }
+body.touch #prompt { pointer-events: auto; bottom: calc(16px + env(safe-area-inset-bottom)); }
+
+#touch { position: absolute; inset: 0; pointer-events: none; }
+#touch button, #joy { pointer-events: auto; touch-action: none; }
+#joy { position: absolute; left: calc(24px + env(safe-area-inset-left)); bottom: calc(24px + env(safe-area-inset-bottom));
+  width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle, #ffffff10 0%, #ffffff22 70%); border: 2px solid #ffffff40; }
+#joy-k { position: absolute; left: 50%; top: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%;
+  background: #f3f1eacc; box-shadow: 0 3px 12px #0007; }
+#touch button { font: inherit; color: #fff; border: 1.5px solid #ffffff55; background: #0d1410a0; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; padding: 0; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+#touch button small { font-size: 9px; margin-top: 3px; opacity: .85; letter-spacing: .02em; }
+#touch button.on { background: #f6d36bcc; color: #1d2a18; }
+#touch button.lock { border-color: #f6d36b; box-shadow: 0 0 0 2px #f6d36b88 inset; }
+#tbtn-main { position: absolute; right: calc(18px + env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom));
+  width: 200px; height: 200px; }
+#tbtn-main button { position: absolute; width: 58px; height: 58px; font-size: 22px; }
+#tbtn-main button.big { width: 84px; height: 84px; right: 0; bottom: 0; font-size: 32px; }
+#tbtn-main button:nth-child(2) { right: 92px; bottom: 6px; }
+#tbtn-main button:nth-child(3) { right: 78px; bottom: 74px; }
+#tbtn-main button:nth-child(4) { right: 14px; bottom: 96px; }
+#tbtn-main button:nth-child(5) { right: 146px; bottom: 80px; }
+#tbtn-top { position: absolute; top: calc(10px + env(safe-area-inset-top)); right: calc(84px + env(safe-area-inset-right)); display: flex; gap: 8px; }
+#tbtn-top button { width: 42px; height: 42px; font-size: 18px; }
+
+/* minimapa e HUD no celular */
+body.touch #mini-wrap { left: auto; right: calc(10px + env(safe-area-inset-right)); top: calc(58px + env(safe-area-inset-top)); bottom: auto; width: 118px; height: 118px; border-width: 2px; }
+body.touch #clock { top: calc(14px + env(safe-area-inset-top)); right: calc(14px + env(safe-area-inset-right)); font-size: 17px; }
+body.touch #mode { left: 50%; transform: translateX(-50%); bottom: auto; top: calc(56px + env(safe-area-inset-top)); }
+body.touch #zone { top: calc(12px + env(safe-area-inset-top)); left: calc(16px + env(safe-area-inset-left)); transform: none; text-align: left; }
+
+@media (max-width: 900px), (max-height: 500px) {
+  #zone-t { font-size: 20px; }
+  #zone-n { font-size: 11px; }
+  #card { left: 50%; right: auto; transform: translateX(-50%); top: auto; bottom: calc(8px + env(safe-area-inset-bottom)); width: min(560px, 96vw); max-height: 62vh; padding: 16px 18px; }
+  #card h2 { font-size: 19px; }
+  #card-body { font-size: 13.5px; }
+  #help { width: 94vw; max-height: 90vh; overflow: auto; padding: 16px; }
+  #help td { font-size: 12.5px; }
+  #map { padding: calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom)); }
+  .map-head h2 { font-size: 16px; }
+  .map-head span { font-size: 11px; }
+  #map-list { max-height: 26vh; overflow: auto; }
+  #map-list button { font-size: 11px; padding: 4px 9px; }
+  #loading { overflow: auto; align-items: flex-start; padding: 20px 0; }
+  .ld-box { margin: auto; }
+  #loading h1 { margin-top: 4px; }
+  .ld-sub { margin-bottom: 16px; font-size: 14px; }
+  .ld-keys { margin-top: 16px; }
+}
+@media (max-height: 430px) {
+  #joy { width: 124px; height: 124px; }
+  #joy-k { width: 52px; height: 52px; margin: -26px 0 0 -26px; }
+  #tbtn-main { transform: scale(.86); transform-origin: right bottom; }
+  #tbtn-top button { width: 36px; height: 36px; font-size: 15px; }
+  body.touch #mini-wrap { width: 92px; height: 92px; top: calc(52px + env(safe-area-inset-top)); }
+  #card { max-height: 80vh; }
+}
