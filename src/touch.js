@@ -12,9 +12,7 @@ export function setupTouch(player) {
     <div id="joy"><div id="joy-k"></div></div>
     <div id="tbtn-main">
       <button data-k="Space" class="big" aria-label="Pular">⤒<small>pular</small></button>
-      <button data-k="KeyF" aria-label="Chutar bola">⚽<small>chutar</small></button>
       <button data-k="KeyB" aria-label="Bicicleta">🚲<small>bike</small></button>
-      <button data-k="KeyQ" aria-label="Cair">🤸<small>cair</small></button>
       <button data-k="run" id="tb-run" aria-label="Correr">🏃<small>correr</small></button>
     </div>
     <div id="tbtn-top">

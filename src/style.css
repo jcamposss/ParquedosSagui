@@ -68,7 +68,8 @@ body.touch, body.touch * { -webkit-user-select: none; user-select: none; -webkit
 body.touch .ld-touch, body.touch .help-touch { display: flex; }
 body.touch .help-touch { display: block; max-width: 520px; font-size: 13px; color: #cbd6c4; line-height: 1.45; margin: 0 0 10px; }
 body.touch .ld-desk, body.touch #hint { display: none; }
-body.touch #prompt { pointer-events: auto; bottom: calc(16px + env(safe-area-inset-bottom)); }
+body.touch #prompt { pointer-events: auto; bottom: auto; top: calc(62px + env(safe-area-inset-top)); left: calc(12px + env(safe-area-inset-left)); transform: none;
+  max-width: calc(100vw - 160px); font-size: 13px; padding: 7px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 #touch { position: absolute; inset: 0; pointer-events: none; }
 #touch button, #joy { pointer-events: auto; touch-action: none; }
@@ -85,17 +86,15 @@ body.touch #prompt { pointer-events: auto; bottom: calc(16px + env(safe-area-ins
   width: 200px; height: 200px; }
 #tbtn-main button { position: absolute; width: 58px; height: 58px; font-size: 22px; }
 #tbtn-main button.big { width: 84px; height: 84px; right: 0; bottom: 0; font-size: 32px; }
-#tbtn-main button:nth-child(2) { right: 92px; bottom: 6px; }
-#tbtn-main button:nth-child(3) { right: 78px; bottom: 74px; }
-#tbtn-main button:nth-child(4) { right: 14px; bottom: 96px; }
-#tbtn-main button:nth-child(5) { right: 146px; bottom: 80px; }
+#tbtn-main button:nth-child(2) { right: 96px; bottom: 8px; }
+#tbtn-main button:nth-child(3) { right: 14px; bottom: 98px; }
 #tbtn-top { position: absolute; top: calc(10px + env(safe-area-inset-top)); right: calc(84px + env(safe-area-inset-right)); display: flex; gap: 8px; }
 #tbtn-top button { width: 42px; height: 42px; font-size: 18px; }
 
 /* minimapa e HUD no celular */
 body.touch #mini-wrap { left: auto; right: calc(10px + env(safe-area-inset-right)); top: calc(58px + env(safe-area-inset-top)); bottom: auto; width: 118px; height: 118px; border-width: 2px; }
 body.touch #clock { top: calc(14px + env(safe-area-inset-top)); right: calc(14px + env(safe-area-inset-right)); font-size: 17px; }
-body.touch #mode { left: 50%; transform: translateX(-50%); bottom: auto; top: calc(56px + env(safe-area-inset-top)); }
+body.touch #mode { left: calc(14px + env(safe-area-inset-left)); bottom: auto; top: calc(104px + env(safe-area-inset-top)); }
 body.touch #zone { top: calc(12px + env(safe-area-inset-top)); left: calc(16px + env(safe-area-inset-left)); transform: none; text-align: left; }
 
 @media (max-width: 900px), (max-height: 500px) {
@@ -125,3 +124,4 @@ body.touch #zone { top: calc(12px + env(safe-area-inset-top)); left: calc(16px +
   body.touch #mini-wrap { width: 92px; height: 92px; top: calc(52px + env(safe-area-inset-top)); }
   #card { max-height: 80vh; }
 }
+@media (max-width: 600px) { body.touch #zone { top: calc(136px + env(safe-area-inset-top)); } }
