@@ -15,6 +15,7 @@ import { SPAWN, SECTORS } from './sectors.js';
 import { buildSchool } from './school.js';
 import { Balls } from './physics.js';
 import { buildFountain } from './fountain.js';
+import { buildDogFence } from './dogfence.js';
 import { Post } from './post.js';
 import { IS_TOUCH, setupTouch } from './touch.js';
 import { bakeTopMap, Grass } from './grass.js';
@@ -90,8 +91,9 @@ async function boot() {
   const t0 = performance.now();
   scene.updateMatrixWorld(true);
   const school = buildSchool(hf); scene.add(school);
+  const dogFence = buildDogFence(scene, park);
   scene.updateMatrixWorld(true);
-  const collider = buildCollider([park.group, city.passarela, school]);
+  const collider = buildCollider([park.group, city.passarela, school, ...(dogFence.group ? [dogFence.group] : [])]);
   console.info('colisor', collider.userData.tris, 'tri', Math.round(performance.now() - t0), 'ms');
 
   setProgress(0.95, 'Chamando os visitantes e os saguis…'); await frame();
@@ -241,7 +243,7 @@ async function boot() {
   let elapsed = 0, modeTimer = 0, lampTimer = 0, fpsAcc = 0, fpsN = 0;
   const dirs = Array.from({ length: 8 }, (_, i) => [Math.cos((i / 8) * Math.PI * 2), Math.sin((i / 8) * Math.PI * 2)]);
   const R = meta.road;
-  window.__game = { fountain, balls, school, grass, post, player, atm, scene, renderer, camera, city, people, saguis, park, collider };
+  window.__game = { dogFence, fountain, balls, school, grass, post, player, atm, scene, renderer, camera, city, people, saguis, park, collider };
   function tick() {
     timer.update(); const dt = Math.min(0.05, timer.getDelta());
     elapsed += dt;
