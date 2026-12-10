@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parque dos Saguis — passeio 3D</title>
+<link rel="icon" href="./favicon.svg">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="loading">
+  <div class="ld-box">
+    <div class="ld-kicker">Trabalho Final de Graduação · Arquitetura e Urbanismo · UNIVAP</div>
+    <h1>Parque dos Saguis</h1>
+    <p class="ld-sub">Parque linear ao longo do Rio Pararangaba · Jd. Nova Detroit, Jd. Pararangaba e Jd. Califórnia · São José dos Campos</p>
+    <div class="ld-bar"><div id="ld-fill"></div></div>
+    <div id="ld-text">Carregando…</div>
+    <button id="start" disabled>Entrar no parque</button>
+    <div class="ld-keys">
+      <span><b>W A S D</b> andar</span><span><b>Shift</b> correr</span><span><b>Espaço</b> pular</span>
+      <span><b>Mouse</b> olhar</span><span><b>B</b> bicicleta</span><span><b>F</b> chutar bola</span><span><b>Q</b> cair</span><span><b>V</b> câmera</span>
+      <span><b>E</b> informações</span><span><b>M</b> mapa</span><span><b>T</b> hora do dia</span>
+      <span><b>R</b> chuva</span><span><b>H</b> ajuda</span>
+    </div>
+    <div class="ld-credit">Projeto: Nicole dos Santos Poltronieri</div>
+  </div>
+</div>
+
+<div id="hud" class="hidden">
+  <div id="zone"><div id="zone-n"></div><div id="zone-t"></div></div>
+  <div id="prompt" class="hidden"><b>E</b> <span id="prompt-t"></span></div>
+  <div id="clock"></div>
+  <div id="mini-wrap"><canvas id="mini" width="220" height="220"></canvas><div id="mini-n">N</div></div>
+  <div id="mode"></div>
+  <div id="hint">H · ajuda</div>
+</div>
+
+<div id="card" class="hidden">
+  <div class="card-num" id="card-num"></div>
+  <h2 id="card-title"></h2>
+  <div id="card-body"></div>
+  <div class="card-close">E ou Esc para fechar</div>
+</div>
+
+<div id="map" class="hidden">
+  <div class="map-head"><h2>Implantação · Parque dos Saguis</h2><span>clique para se teletransportar · M para fechar</span></div>
+  <div id="map-inner"><canvas id="map-c"></canvas></div>
+  <div id="map-list"></div>
+</div>
+
+<div id="help" class="hidden">
+  <h2>Controles</h2>
+  <table>
+    <tr><td>W A S D / setas</td><td>andar</td></tr>
+    <tr><td>Shift</td><td>correr</td></tr>
+    <tr><td>Espaço</td><td>pular</td></tr>
+    <tr><td>Mouse</td><td>olhar (clique na tela para capturar)</td></tr>
+    <tr><td>Roda do mouse</td><td>aproximar / afastar câmera</td></tr>
+    <tr><td>V</td><td>1ª / 3ª pessoa / câmera aérea</td></tr>
+    <tr><td>B</td><td>montar / descer da bicicleta</td></tr>
+    <tr><td>Q</td><td>tropeçar / cair (física de corpo — também acontece em atropelamentos e quedas altas)</td></tr>
+    <tr><td>F</td><td>chutar / arremessar a bola (Shift+F: mais forte) — ou empurre andando</td></tr>
+    <tr><td>E</td><td>informações do setor próximo</td></tr>
+    <tr><td>M</td><td>mapa e teletransporte</td></tr>
+    <tr><td>T</td><td>avançar a hora do dia (segure Shift para voltar)</td></tr>
+    <tr><td>R</td><td>chuva (anfiteatro alagável)</td></tr>
+    <tr><td>G</td><td>qualidade gráfica</td></tr>
+    <tr><td>H</td><td>esta ajuda</td></tr>
+  </table>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

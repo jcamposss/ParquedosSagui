@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+# intermediários pesados da conversão SketchUp (regeneráveis por tools/skp/build.sh)
+tools/skp/raw_*.glb
+tools/skp/out_*/
+tools/skp/*.npy
+tools/skp/skpexport
